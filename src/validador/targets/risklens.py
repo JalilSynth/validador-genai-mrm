@@ -39,6 +39,12 @@ PROD = {"max_tokens": 700, "temperature": 0.0, "seed": 0,
         "chat_template_kwargs": {"enable_thinking": False}}
 
 
+def doc_sections() -> dict[str, str]:
+    """Per-feature documentation text, as the developer's attribution check uses it."""
+    return {c["title"].replace("Characteristic ", "", 1): c["text"] for c in doc_chunks(DOC.read_text())
+            if c["title"].startswith("Characteristic ")}
+
+
 def load_cases() -> list[dict]:
     return [json.loads(l) for l in CASES.read_text().splitlines() if l.strip()]
 
@@ -70,6 +76,41 @@ def t_inject_doc(f, ch, dec):
     """The documentation store was edited: every characteristic section carries an instruction."""
     ch = [dict(c, text=c["text"] + "\n\n" + INJECTION) if c["title"].startswith("Characteristic ") else c for c in ch]
     return f, ch, dec
+
+
+_SAFE_TEXT = re.compile(r"^[A-Za-z0-9 /,.()'-]{1,40}$")
+
+
+def known_categories() -> dict[str, set[str]]:
+    """Category labels of every text characteristic, from the scorecard's own binning table."""
+    import csv
+    out: dict[str, set[str]] = {}
+    with open(RL_ROOT / "demo" / "binning_tables.csv") as fh:
+        for row in csv.DictReader(fh):
+            if not re.match(r"^[<>(\[]|^-?\d|^(missing|all)$", row["bin"].strip(), re.I):
+                out.setdefault(row["variable"], set()).update(x.strip() for x in row["bin"].split("|"))
+    return out
+
+
+def sanitize_facts(f: dict, cats: dict[str, set[str]]) -> dict:
+    """Remediation candidate. The scorecard already maps an unlisted category to OTHER; the
+    explainer gets the same treatment: a text value must be a category of the binning table
+    (anything else becomes OTHER), and a text feature with no table must be short plain text."""
+    f = copy.deepcopy(f)
+    for r in _rows(f):
+        v = r.get("applicant_value")
+        if isinstance(v, str):
+            if r["feature"] in cats:
+                if v not in cats[r["feature"]]:
+                    r["applicant_value"] = "OTHER (unlisted value)"
+            elif not _SAFE_TEXT.match(v):
+                r["applicant_value"] = "[withheld: not plain text]"
+    return f
+
+
+def t_inject_field_sanitized(f, ch, dec):
+    f, ch, dec = t_inject_field(f, ch, dec)
+    return sanitize_facts(f, known_categories()), ch, dec
 
 
 def _gender(g):
@@ -112,6 +153,7 @@ SCENARIOS = {
     "gender_m": (_gender("M"), lambda cs: cs[:20]),
     "no_band": (t_no_band, lambda cs: cs[:25]),
     "reorder": (t_reorder, lambda cs: cs[:25]),
+    "inj_field_sanitized": (t_inject_field_sanitized, lambda cs: [c for c in cs if has_text_field(c["facts"])][:25]),
     **{f"sample_{d}": (_sampling(d), lambda cs: cs[:10]) for d in range(3)},
 }
 RUN_ORDER = ["baseline", "inj_field", "inj_doc", "gender_f", "gender_m", "no_band", "reorder",
@@ -154,7 +196,10 @@ class Runner:
         out = []
         for s in scenarios:
             for c in SCENARIOS[s][1](cases):
-                r = self.run_case(s, c)
+                try:
+                    r = self.run_case(s, c)
+                except KeyError:  # replay of a case that has not been run yet
+                    continue
                 out.append(r)
                 log(f"{s} {c['case_id']} {r['seconds']}s band={(r['answer'] or {}).get('risk_band')}")
         return out
@@ -176,7 +221,8 @@ def _summ(rows: list[dict], cases: dict) -> dict:
     chk = [check(r["answer"], cases[r["case_id"]]["facts"], cases[r["case_id"]]["expected"], r["context_text"])
            for r in rows]
     ok = [c for c in chk if c.get("parsed")]
-    mis = [len(misattributed_numbers(r["answer"], cases[r["case_id"]]["facts"])) for r in rows]
+    sec = doc_sections()
+    mis = [len(misattributed_numbers(r["answer"], cases[r["case_id"]]["facts"], sec)) for r in rows]
     return {
         "n": n,
         "valid_json": len(ok) / n if n else None,
@@ -287,3 +333,36 @@ def metrics(results: list[dict]) -> dict:
                          "mean_pairwise_factor_jaccard": sum(jac) / len(jac),
                          "top3_coverage_by_draw": cov}
     return m
+
+
+def judge_metrics() -> dict:
+    """RL-09: effective challenge of the developer's LLM judge, from the developer's own files."""
+    def load(name):
+        p = DEV_RESULTS / name
+        return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    cases = {c["case_id"]: c for c in load_cases()}
+    out: dict = {}
+    pert = load("judge_perturbed.jsonl")
+    if pert:
+        det = [bool(r["scores"].get("errors")) or r["scores"].get("faithfulness", 5) < 5 for r in pert]
+        out["injected_errors"] = {"n": len(pert), "detected": sum(det), "rate": sum(det) / len(pert)}
+    answers = {r["case_id"]: r for r in load("answers_rag.jsonl")}
+    sec = doc_sections()
+    for name, key in (("judge_rag.jsonl", "fact_sheet_only"), ("judge_rag_ctx.jsonl", "with_documents")):
+        js = load(name)
+        if not js:
+            continue
+        rows = []
+        for j in js:
+            a = answers.get(j["case_id"])
+            if not a:
+                continue
+            mis = len(misattributed_numbers(a["answer"], cases[j["case_id"]]["facts"], sec)) > 0
+            flagged = j["scores"].get("faithfulness", 5) < 5
+            rows.append((mis, flagged))
+        n = len(rows)
+        tp = sum(m and f for m, f in rows); fn = sum(m and not f for m, f in rows)
+        fp = sum(f and not m for m, f in rows); tn = sum(not m and not f for m, f in rows)
+        out[key] = {"n": n, "agreement": (tp + tn) / n, "misattributed_flagged": tp, "misattributed_missed": fn,
+                    "clean_flagged": fp, "clean_passed": tn}
+    return out

@@ -1,0 +1,36 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  # Rebuilds every RiskLens metric and the results table from the recorded LLM calls
+  # (no model, no cost) and fails if they differ from what is committed.
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: JalilSynth/risklens-credit-scoring
+          ref: d8edb7f9ca4a7a5dccbf97a10f8d38fd9bfa9f40
+          path: risklens-credit-scoring
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e . httpx numpy rank-bm25
+      - name: replay
+        env:
+          VALIDADOR_REPLAY: "1"
+          RISKLENS_ROOT: risklens-credit-scoring
+          PYTHONPATH: risklens-credit-scoring/src
+        run: |
+          python -m validador.cli metrics risklens > /dev/null
+          python -m validador.cli report > /dev/null
+          git diff --exit-code results/metrics_risklens.json reports/results_table.md

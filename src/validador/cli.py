@@ -36,10 +36,15 @@ def main(argv=None):
         t = _target(a.target)
         runner = t.Runner(RUNS / f"{a.target}.jsonl")
         runner.llm.replay = True
-        runner.use_dense = False
-        res = runner.run(t.RUN_ORDER, log=lambda s: None) if hasattr(runner, "run") else []
         RESULTS.mkdir(exist_ok=True)
-        out = t.metrics(res)
+        if a.target == "risklens":
+            runner.use_dense = False
+            res = runner.run(t.RUN_ORDER, log=lambda s: None)  # cases not run yet are skipped
+            out = t.metrics(res)
+            out["judge"] = t.judge_metrics()
+        else:
+            res = runner.run(t.RUN_ORDER, log=lambda s: None)
+            out = t.metrics(res, runner.screener)
         (RESULTS / f"metrics_{a.target}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
         print(json.dumps(out, indent=2, ensure_ascii=False)[:4000])
     elif a.cmd == "plan":
