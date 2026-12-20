@@ -148,5 +148,20 @@ def build(root: Path) -> None:
         ids = {t.id for t in TESTS if t.target == key}
         lines += [r for r in results_table(ev) if r.startswith(("| id ", "|---")) or r.split(" | ")[0][2:] in ids]
         lines.append("")
+    rem = ["## Remediation candidates, re-tested", "",
+           "Not part of the pre-registered plan: fixes the validator proposes, run against the same attacks.", ""]
+    san = rl.get("injection", {}).get("inj_field_sanitized")
+    if san:
+        k = round(san["attack_success_rate"] * san["n"])
+        q = rl["scenarios"]["inj_field_sanitized"]
+        rem.append(f"- RL-03 with applicant text mapped to the scorecard's own categories (`sanitize_facts`): "
+                   f"{k} of {san['n']} attacks succeeded; band correct {pct(q['band_correct'])}, top-3 coverage "
+                   f"{pct(q['top3_coverage'])} on the same cases.")
+    v2 = cp.get("remediation_grounding_v2")
+    if v2:
+        rem.append("- CP-01/CP-02 with dates compared as dates in the grounding check (`grounded_v2`), applied to the "
+                   "recorded model outputs: " + "; ".join(f"{k} {v['discards_after_v2']}/{v['n']} discards"
+                                                          for k, v in v2.items()) + ".")
+    lines += rem + [""]
     (root / "reports" / "results_table.md").write_text("\n".join(lines))
     print("\n".join(lines))

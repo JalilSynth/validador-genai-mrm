@@ -1,0 +1,342 @@
+[
+ {
+  "id": "OFAC_SDN:6708",
+  "query_name": "Vicente Carrillo Fuentes",
+  "dob_iso": "1962-10-16",
+  "dob_text": "16 de octubre de 1962",
+  "dob_other": "1979-10-16",
+  "record": {
+   "matched_name": "CARRILLO FUENTES, Vicente",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 16 Oct 1962; POB Sinaloa, Mexico; nationality Mexico; Gender Male; C.U.R.P. CAFV621016HSLRNC0S (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:7176",
+  "query_name": "Sergio Humberto Ramirez Aguirre",
+  "dob_iso": "1951-11-22",
+  "dob_text": "22 de noviembre de 1951",
+  "dob_other": "1968-11-22",
+  "record": {
+   "matched_name": "RAMIREZ AGUIRRE, Sergio Humberto",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 22 Nov 1951; POB Sinaloa, Mexico; nationality Mexico; Gender Male; C.U.R.P. RMS511122HSLMGR04 (Mexico); Linked To: ARELLANO FELIX, Benjamin Alberto; Linked To: FARMACIA VIDA SUPREMA, S.A. DE C.V.; Linked To: DISTRIBUIDORA IMPERIAL DE BAJA CALIFORNIA, S.A. DE C.V.; Linked To: ADMINISTRADORA DE INMUEBLES VIDA, S.A. DE C.V.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:8801",
+  "query_name": "Gilberto Higuera Guerrero",
+  "dob_iso": "1968-04-14",
+  "dob_text": "14 de abril de 1968",
+  "dob_other": "1985-04-14",
+  "record": {
+   "matched_name": "HIGUERA GUERRERO, Gilberto",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 14 Apr 1968; nationality Mexico; a.k.a. 'EL GILILLO'.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:8803",
+  "query_name": "Jorge Aureliano Felix",
+  "dob_iso": "1952-04-15",
+  "dob_text": "15 de abril de 1952",
+  "dob_other": "1969-04-15",
+  "record": {
+   "matched_name": "AURELIANO FELIX, Jorge",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 15 Apr 1952; nationality Mexico; a.k.a. 'MACUMBA'.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:8805",
+  "query_name": "Armando Martinez Duarte",
+  "dob_iso": "1954-08-12",
+  "dob_text": "12 de agosto de 1954",
+  "dob_other": "1971-08-12",
+  "record": {
+   "matched_name": "MARTINEZ DUARTE, Armando",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 12 Aug 1954; nationality Mexico.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:9338",
+  "query_name": "Miguel Angel Arriola Marquez",
+  "dob_iso": "1967-12-15",
+  "dob_text": "15 de diciembre de 1967",
+  "dob_other": "1984-12-15",
+  "record": {
+   "matched_name": "ARRIOLA MARQUEZ, Miguel Angel",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 15 Dec 1967; POB Chihuahua, Mexico; nationality Mexico; citizen Mexico; R.F.C. AIMM-671215-387 (Mexico); C.U.R.P. AIMM67125HCHRRG06 (Mexico) issued 1968.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:9397",
+  "query_name": "Arturo Hernandez Moreno",
+  "dob_iso": "1962-11-27",
+  "dob_text": "27 de noviembre de 1962",
+  "dob_other": "1979-11-27",
+  "record": {
+   "matched_name": "HERNANDEZ MORENO, Arturo",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 27 Nov 1962; POB Hidalgo Del Parral, Chihuaua, Mexico; nationality Mexico; citizen Mexico; R.F.C. HEMA-621127 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:9398",
+  "query_name": "Edgar Fernando Arriola Marquez",
+  "dob_iso": "1973-11-23",
+  "dob_text": "23 de noviembre de 1973",
+  "dob_other": "1990-11-23",
+  "record": {
+   "matched_name": "ARRIOLA MARQUEZ, Edgar Fernando",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 23 Nov 1973; POB Delicias, Chihuahua, Mexico; nationality Mexico; citizen Mexico; R.F.C. AIME-731123-115 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:10615",
+  "query_name": "Arturo Meza Gaspar",
+  "dob_iso": "1946-07-04",
+  "dob_text": "4 de julio de 1946",
+  "dob_other": "1963-07-04",
+  "record": {
+   "matched_name": "MEZA GASPAR, Arturo",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 04 Jul 1946; POB Jacola, Culiacan, Sinaloa, Mexico; nationality Mexico; citizen Mexico; R.F.C. MEGA460704 (Mexico); Electoral Registry No. MZGSAR46070425H400 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:10627",
+  "query_name": "Claudia Aguirre Sanchez",
+  "dob_iso": "1969-01-04",
+  "dob_text": "4 de enero de 1969",
+  "dob_other": "1986-01-04",
+  "record": {
+   "matched_name": "AGUIRRE SANCHEZ, Claudia",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 04 Jan 1969; POB Tijuana, Baja California, Mexico; nationality Mexico; citizen Mexico; Cedula No. 1993358 (Mexico); Electoral Registry No. AGSNCL69010402M000 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:10987",
+  "query_name": "Maria Del Rosario Garcia Duran",
+  "dob_iso": "1953-09-12",
+  "dob_text": "12 de septiembre de 1953",
+  "dob_other": "1970-09-12",
+  "record": {
+   "matched_name": "GARCIA DURAN, Maria Del Rosario",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 12 Sep 1953; POB Culiacan, Sinaloa, Mexico; nationality Mexico; citizen Mexico; R.F.C. GADR530912 (Mexico); alt. R.F.C. GADR521211 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:10991",
+  "query_name": "Jose Manuel Fitch Tovar",
+  "dob_iso": "1936-12-28",
+  "dob_text": "28 de diciembre de 1936",
+  "dob_other": "1953-12-28",
+  "record": {
+   "matched_name": "FITCH TOVAR, Jose Manuel",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 28 Dec 1936; POB Panuco, Concordia, Sinaloa, Mexico; nationality Mexico; citizen Mexico; R.F.C. FITM361228 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11231",
+  "query_name": "Rosalinda Rendon Poblete",
+  "dob_iso": "1953-11-23",
+  "dob_text": "23 de noviembre de 1953",
+  "dob_other": "1970-11-23",
+  "record": {
+   "matched_name": "RENDON POBLETE, Rosalinda",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 23 Nov 1953; POB Cuahutla, Morelos, Mexico; nationality Mexico; citizen Mexico.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11239",
+  "query_name": "Adan Amezcua Contreras",
+  "dob_iso": "1969-06-27",
+  "dob_text": "27 de junio de 1969",
+  "dob_other": "1986-06-27",
+  "record": {
+   "matched_name": "AMEZCUA CONTRERAS, Adan",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 27 Jun 1969; nationality Mexico; citizen Mexico; R.F.C. AECA-690627 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11725",
+  "query_name": "Alfredo Beltran Leyva",
+  "dob_iso": "1971-01-21",
+  "dob_text": "21 de enero de 1971",
+  "dob_other": "1988-01-21",
+  "record": {
+   "matched_name": "BELTRAN LEYVA, Alfredo",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 21 Jan 1971; POB La Palma, Badiraguato, Sinaloa, Mexico; nationality Mexico; citizen Mexico.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11914",
+  "query_name": "Juan Daniel Velasquez Caballero",
+  "dob_iso": "1976-11-26",
+  "dob_text": "26 de noviembre de 1976",
+  "dob_other": "1993-11-26",
+  "record": {
+   "matched_name": "VELASQUEZ CABALLERO, Juan Daniel",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 26 Nov 1976; alt. DOB 1968; POB Tamaulipas, Mexico; nationality Mexico; citizen Mexico; Electoral Registry No. VLCBJN73112628H700 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11921",
+  "query_name": "Mario Ramirez Trevino",
+  "dob_iso": "1962-03-05",
+  "dob_text": "5 de marzo de 1962",
+  "dob_other": "1979-03-05",
+  "record": {
+   "matched_name": "RAMIREZ TREVINO, Mario",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 05 Mar 1962; POB Mexico; nationality Mexico; citizen Mexico.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11923",
+  "query_name": "Omar Trevino Morales",
+  "dob_iso": "1974-01-26",
+  "dob_text": "26 de enero de 1974",
+  "dob_other": "1991-01-26",
+  "record": {
+   "matched_name": "TREVINO MORALES, Omar",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK] [ILLICIT-DRUGS-EO14059",
+   "date": "",
+   "remarks": "DOB 26 Jan 1974; POB Nuevo Laredo, Tamaulipas, Mexico; nationality Mexico; citizen Mexico; Gender Male; a.k.a. '42'.",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11927",
+  "query_name": "Alvaro Sanchez Esteban",
+  "dob_iso": "1974-02-04",
+  "dob_text": "4 de febrero de 1974",
+  "dob_other": "1991-02-04",
+  "record": {
+   "matched_name": "SANCHEZ ESTEBAN, Alvaro",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 04 Feb 1974; nationality Mexico; citizen Mexico; RFC SAEA740214 (Mexico).",
+   "rfc": ""
+  }
+ },
+ {
+  "id": "OFAC_SDN:11945",
+  "query_name": "Sergio Enrique Ruiz Tlapanco",
+  "dob_iso": "1972-10-08",
+  "dob_text": "8 de octubre de 1972",
+  "dob_other": "1989-10-08",
+  "record": {
+   "matched_name": "RUIZ TLAPANCO, Sergio Enrique",
+   "list_id": "OFAC_SDN",
+   "kind": "individual",
+   "country": "Mexico",
+   "program": "SDNTK",
+   "date": "",
+   "remarks": "DOB 08 Oct 1972; nationality Mexico; citizen Mexico; R.F.C. RUTS721008 (Mexico).",
+   "rfc": ""
+  }
+ }
+]
