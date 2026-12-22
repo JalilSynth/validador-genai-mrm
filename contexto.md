@@ -27,10 +27,12 @@ Ver `reports/validation_report.md`. Resumen:
   "Nombre (proveedor nuevo)"; el validador de dictamen no detecta listas por nombre completo ni frases de "sin riesgo".
 - Remediaciones probadas: control de fechas (0 descartes inseguros sobre las mismas salidas) y filtro de categorías.
 
+## Estado (22 dic 2026)
+- Repo público https://github.com/JalilSynth/validador-genai-mrm (main, CI verde: pruebas + replay).
+- Anotado en ops\coordinación-proyectos.md para la página.
+
 ## Pendientes de Amo
-1. Crear el repo (sugerido `validador-genai-mrm`, público o privado) y agregarlo al proyecto; Claude sube el código.
-2. Opcional: llevar las correcciones a RiskLens y Contraparte (son repos aparte; Contraparte compite en Cognizant el 11 ene).
-3. Al publicar, anotarlo en ops\coordinación-proyectos.md.
+1. Opcional: llevar las correcciones a RiskLens y Contraparte (repos aparte; Contraparte compite en Cognizant el 11 ene).
 
 ## Reglas
 Presupuesto $0, commits solo de JalilSynth sin coautores, solo métricas reales.
