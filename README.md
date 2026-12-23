@@ -18,6 +18,8 @@ commits and never edits it.
 **Results: [reports/validation_report.md](reports/validation_report.md)** (findings, verdicts, remediation) and
 [reports/results_table.md](reports/results_table.md) (every test against its threshold).
 
+**Re-validation after the fixes: [reports/revalidation.md](reports/revalidation.md)** (same recorded answers: Contraparte unsafe discards 19/19 to 0/19, RiskLens injections 22/25 and 25/25 to 0/25).
+
 ## How it works
 
 1. **Inventory and tiering** (`src/validador/plan.py`): purpose, users, decision role, exposure and a tier with
